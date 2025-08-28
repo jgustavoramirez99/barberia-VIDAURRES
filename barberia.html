@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barbería Gustavo Ramírez</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(to right, #1a1a1a, #444);
+            color: #fff;
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+        
+        .logo-text {
+            font-size: 2.5rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+        
+        .logo-icon {
+            margin-right: 15px;
+            font-size: 2.2rem;
+            color: #d4af37;
+        }
+        
+        nav {
+            background-color: #d4af37;
+            padding: 10px 0;
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin: 0 20px;
+        }
+        
+        nav ul li a {
+            color: #1a1a1a;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: #fff;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .section {
+            padding: 40px 0;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #333;
+            font-size: 2rem;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: #d4af37;
+            margin: 10px auto;
+        }
+        
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            height: 250px;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .price-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .price-item {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .price-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .price-item h3 {
+            color: #d4af37;
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+        }
+        
+        .price {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #333;
+            margin: 15px 0;
+        }
+        
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .contact-card {
+            background-color: #fff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .contact-card i {
+            font-size: 2.5rem;
+            color: #d4af37;
+            margin-bottom: 15px;
+        }
+        
+        .contact-card h3 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .map-container {
+            margin-top: 30px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            height: 400px;
+        }
+        
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .location-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .location-btn {
+            display: inline-flex;
+            align-items: center;
+            background-color: #1a1a1a;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .location-btn i {
+            margin-right: 8px;
+        }
+        
+        .location-btn:hover {
+            background-color: #d4af37;
+            color: #1a1a1a;
+        }
+        
+        .promo {
+            background: linear-gradient(to right, #1a1a1a, #333);
+            color: #fff;
+            padding: 40px 0;
+            text-align: center;
+        }
+        
+        .promo-text {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #d4af37;
+            color: #1a1a1a;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #c19b2e;
+        }
+        
+        .schedule {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .schedule-item {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .day {
+            font-weight: bold;
+            color: #d4af37;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .social-media {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+            gap: 20px;
+        }
+        
+        .social-icon {
+            display: inline-block;
+            width: 60px;
+            height: 60px;
+            background-color: #1a1a1a;
+            color: #fff;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 60px;
+            font-size: 1.5rem;
+            transition: transform 0.3s, background-color 0.3s;
+        }
+        
+        .social-icon:hover {
+            transform: translateY(-5px);
+            background-color: #d4af37;
+        }
+        
+        footer {
+            background-color: #1a1a1a;
+            color: #fff;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 40px;
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav ul li {
+                margin: 10px 0;
+            }
+            
+            .logo-text {
+                font-size: 1.8rem;
+            }
+            
+            .location-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <i class="fas fa-cut logo-icon"></i>
+            <h1 class="logo-text">GUSTAVO RAMIREZ</h1>
+        </div>
+        <p>Barbería de estilo clásico con un toque moderno</p>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#galeria">Galería</a></li>
+            <li><a href="#ubicacion">Ubicación</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+            <li><a href="#horarios">Horarios</a></li>
+        </ul>
+    </nav>
+    
+    <div class="container">
+        <section id="inicio" class="section">
+            <h2 class="section-title">Bienvenido a la Barbería Gustavo Ramírez</h2>
+            <p>En nuestra barbería, nos especializamos en cortes de cabello clásicos y modernos, arreglo de barba y tratamientos faciales. Contamos con los mejores barberos de la ciudad que te brindarán un servicio de primera calidad en un ambiente cómodo y relajante.</p>
+            
+            <div class="gallery">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1585747861815-0468f061f4ec?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Interior de la barbería">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1567899378494-47b22b2df3c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Corte de cabello">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Arreglo de barba">
+                </div>
+            </div>
+        </section>
+        
+        <section id="servicios" class="section">
+            <h2 class="section-title">Nuestros Servicios y Precios</h2>
+            <div class="price-list">
+                <div class="price-item">
+                    <h3>Corte Clásico</h3>
+                    <p>Corte de cabello tradicional con tijeras y máquina</p>
+                    <div class="price">$180 MXN</div>
+                </div>
+                <div class="price-item">
+                    <h3>Corte Moderno</h3>
+                    <p>Estilos contemporáneos y tendencias actuales</p>
+                    <div class="price">$200 MXN</div>
+                </div>
+                <div class="price-item">
+                    <h3>Arreglo de Barba</h3>
+                    <p>Arreglo, perfilado y diseño de barba</p>
+                    <div class="price">$150 MXN</div>
+                </div>
+                <div class="price-item">
+                    <h3>Corte + Barba</h3>
+                    <p>Combo completo de corte y arreglo de barba</p>
+                    <div class="price">$300 MXN</div>
+                </div>
+                <div class="price-item">
+                    <h3>Afeitado Clásico</h3>
+                    <p>Afeitado tradicional con navaja y tratamiento facial</p>
+                    <div class="price">$220 MXN</div>
+                </div>
+                <div class="price-item">
+                    <h3>Tinte de Cabello</h3>
+                    <p>Aplicación de color y cubrimiento de canas</p>
+                    <div class="price">$250 MXN</div>
+                </div>
+            </div>
+        </section>
+        
+        <div class="promo">
+            <div class="container">
+                <p class="promo-text">¡Lunes y Martes de Promoción!</p>
+                <p>Corte clásico + arreglo de barba por solo $250 MXN</p>
+                <a href="https://wa.me/525512345678?text=Hola,%20me%20interesa%20la%20promoción%20de%20lunes%20y%20martes" class="btn" target="_blank">Reserva por WhatsApp</a>
+            </div>
+        </div>
+        
+        <section id="galeria" class="section">
+            <h2 class="section-title">Galería de Trabajos</h2>
+            <div class="gallery">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Corte de estilo moderno">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3d1?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Afeitado clásico">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1622288432450-277d0fef5ed6?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Arreglo de barba">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1593705114312-a0ee03a3f7b9?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Interior barbería">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1633681926022-84c23e8f85b9?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Herramientas de barbería">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Productos para barbería">
+                </div>
+            </div>
+        </section>
+        
+        <section id="ubicacion" class="section">
+            <h2 class="section-title">¿Cómo Llegar?</h2>
+            <p style="text-align: center; margin-bottom: 20px;">Estamos ubicados en el corazón de la ciudad, con fácil acceso y estacionamiento disponible.</p>
+            
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1641.8224143448117!2d-77.11242017552608!3d-11.839908216940552!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105d509b05d10e3%3A0x1302a3d5882c2aa8!2sViolinista%20de%20Puente%20piedra!5e0!3m2!1ses-419!2spe!4v1756347842841!5m2!1ses-419!2spe" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+            
+            <div class="location-actions">
+                <a href="https://goo.gl/maps/ABC123def456GHI78" class="location-btn" target="_blank">
+                    <i class="fas fa-map-marked-alt"></i> Abrir en Google Maps
+                </a>
+                <a href="https://waze.com/ul?ll=19.4326077,-99.133208&navigate=yes" class="location-btn" target="_blank">
+                    <i class="fab fa-waze"></i> Abrir en Waze
+                </a>
+                <a href="https://www.google.com/maps/dir//Barberia+Gustavo+Ramirez,+Av+Principal+123,+Centro,+Ciudad+de+México" class="location-btn" target="_blank">
+                    <i class="fas fa-route"></i> Cómo llegar
+                </a>
+            </div>
+            
+            <div class="contact-info" style="margin-top: 40px;">
+                <div class="contact-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Dirección</h3>
+                    <p>AA Cesar Vallejo II Mz B Lote 05</p>
+                    <p>Puente Piedra, Lima</p>
+                    <p>C.P. 06000</p>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-car"></i>
+                    <h3>Estacionamiento</h3>
+                    <p>Disponible en frente</p>
+                    <p>Valet parking gratuito</p>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-subway"></i>
+                    <h3>Transporte Público</h3>
+                    <p>Metro: Zócalo (Línea 2)</p>
+                    <p>Metrobús: Línea 4</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="horarios" class="section">
+            <h2 class="section-title">Horarios de Atención</h2>
+            <div class="schedule">
+                <div class="schedule-item">
+                    <div class="day">Lunes - Viernes</div>
+                    <p>9:00 AM - 7:00 PM</p>
+                </div>
+                <div class="schedule-item">
+                    <div class="day">Sábado</div>
+                    <p>9:00 AM - 5:00 PM</p>
+                </div>
+                <div class="schedule-item">
+                    <div class="day">Domingo</div>
+                    <p>10:00 AM - 3:00 PM</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="contacto" class="section">
+            <h2 class="section-title">Contacto</h2>
+            <div class="contact-info">
+                <div class="contact-card">
+                    <i class="fas fa-phone"></i>
+                    <h3>Teléfono</h3>
+                    <p>+51 999 999 999</p>
+                    <p>+51 999 999 999</p>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Email</h3>
+                    <p>info@barberiagustavo.com</p>
+                    <p>reservaciones@barberiagustavo.com</p>
+                </div>
+                <div class="contact-card">
+                    <i class="fab fa-whatsapp"></i>
+                    <h3>WhatsApp</h3>
+                    <p><a href="https://wa.me/525512345678" style="color: #25D366; text-decoration: none;" target="_blank">+52 55 1234 5678</a></p>
+                    <p>Reservas y consultas</p>
+                </div>
+            </div>
+            
+            <h3 style="text-align: center; margin: 40px 0 20px;">Síguenos en Redes Sociales</h3>
+            <div class="social-media">
+                <a href="https://facebook.com/BarberiaGustavoRamirez" class="social-icon" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://instagram.com/BarberiaGustavoRamirez" class="social-icon" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://tiktok.com/@BarberiaGustavoRamirez" class="social-icon" target="_blank"><i class="fab fa-tiktok"></i></a>
+                <a href="https://twitter.com/BarberiaGustavo" class="social-icon" target="_blank"><i class="fab fa-twitter"></i></a>
+                <a href="https://youtube.com/c/BarberiaGustavoRamirez" class="social-icon" target="_blank"><i class="fab fa-youtube"></i></a>
+            </div>
+        </section>
+    </div>
+    
+    <footer>
+        <p>&copy; 2023 Barbería VIDAURRE´S - Todos los derechos reservados</p>
+        <p>Diseñado con ❤️ para los amantes del buen estilo</p>
+    </footer>
+</body>
+</html>
